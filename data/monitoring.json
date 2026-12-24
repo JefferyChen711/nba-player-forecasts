@@ -1,13 +1,13 @@
 {
- "checked_at": "2026-12-24T04:11:18Z",
+ "checked_at": "2026-12-24T19:58:28Z",
  "last_28_days": {},
  "drift": {
-  "min_ewm10": 0.0114,
-  "pts_ewm10": 0.0049,
-  "min_std10": 0.0347,
-  "ppm_ewm20": 0.0052,
-  "fg3a_ewm10": 0.0051,
-  "fta_ewm10": 0.017
+  "min_ewm10": 0.0122,
+  "pts_ewm10": 0.0046,
+  "min_std10": 0.0333,
+  "ppm_ewm20": 0.0046,
+  "fg3a_ewm10": 0.0046,
+  "fta_ewm10": 0.0175
  },
  "missing_games": [],
  "alerts": []
