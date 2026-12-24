@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NBA player forecasts</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>NBA player forecasts</h1>
+    <p id="intro">Minutes and points for players in the next games, with ranges built to hold the real result 80% of the time.</p>
+  </header>
+
+  <section aria-labelledby="slate-h">
+    <h2 id="slate-h">Next games</h2>
+    <div class="filters">
+      <label>Game <select id="game"></select></label>
+      <label>Player <input id="search" type="search" placeholder="Search a name"></label>
+    </div>
+    <div class="scroll">
+      <table id="slate">
+        <thead><tr>
+          <th scope="col">Player</th><th scope="col">Game</th><th scope="col" class="num">Chance to play</th>
+          <th scope="col" class="num">Minutes</th><th scope="col" class="num">Points</th>
+          <th scope="col" class="range-col">Points range (<span id="axis-max"></span> max)</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="note">Minutes and points assume the player plays. Same-day injury news is not included.</p>
+    <button id="more" type="button">Show all players</button>
+  </section>
+
+  <section aria-labelledby="live-h">
+    <h2 id="live-h">Live track record</h2>
+    <p class="note">Only forecasts saved to GitHub before tip-off count here.</p>
+    <div id="live"></div>
+  </section>
+
+  <section aria-labelledby="back-h">
+    <h2 id="back-h">Backtest</h2>
+    <p class="note" id="back-note"></p>
+    <div class="tiles" id="back-tiles"></div>
+    <h3>Share of results inside the 80% range, by month</h3>
+    <div id="coverage-chart"></div>
+    <h3>Average miss against simple forecasts</h3>
+    <div class="scroll"><table id="baselines"></table></div>
+  </section>
+
+  <section aria-labelledby="mon-h">
+    <h2 id="mon-h">Model health</h2>
+    <div id="health"></div>
+  </section>
+
+  <footer>Data: ESPN box scores via <a href="https://github.com/sportsdataverse/sportsdataverse-data">sportsdataverse</a>. Not betting advice.</footer>
+</main>
+<div id="tip" role="status" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

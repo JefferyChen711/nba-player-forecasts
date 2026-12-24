@@ -1,0 +1,7 @@
+# Optional: hosts the API on Render's free plan.
+services:
+  - type: web
+    name: nba-player-forecasts
+    runtime: docker
+    plan: free
+    healthCheckPath: /health

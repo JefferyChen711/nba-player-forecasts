@@ -1,0 +1,71 @@
+name: Nightly forecast
+on:
+  schedule:
+    # The source refreshes around 12:40 UTC. The second run covers a late refresh.
+    - cron: "17 14 * * *"
+    - cron: "17 16 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+  pages: write
+  id-token: write
+concurrency:
+  group: nightly
+jobs:
+  forecast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      pages: ${{ steps.pages.outputs.enabled }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install -e .
+      - run: nbaforecast nightly
+      - name: Save forecasts, scores and model
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data models
+          git diff --cached --quiet || git commit -m "Nightly run $(date -u +%F)"
+          git pull --rebase
+          git push
+      - name: Open an issue for new alerts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          count=$(jq '.alerts | length' data/monitoring.json)
+          [ "$count" -eq 0 ] && exit 0
+          open=$(gh issue list --state open --search 'in:title "Monitoring alert"' --json number --jq length)
+          [ "$open" -gt 0 ] && exit 0
+          jq -r '.alerts[] | "- **\(.kind)**: \(.detail)"' data/monitoring.json > alerts.md
+          gh issue create --title "Monitoring alert $(date -u +%F)" --body-file alerts.md
+      - name: Check whether GitHub Pages is on
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/pages" > /dev/null 2>&1; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Turn on Pages (Settings > Pages > Source: GitHub Actions) to publish the dashboard"
+          fi
+      - uses: actions/upload-pages-artifact@v5
+        if: steps.pages.outputs.enabled == 'true'
+        with:
+          path: site
+  deploy:
+    needs: forecast
+    if: needs.forecast.outputs.pages == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5

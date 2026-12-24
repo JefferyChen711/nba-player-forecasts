@@ -1,0 +1,24 @@
+[
+ {
+  "date": "2026-12-23",
+  "reason": "first model",
+  "holdout": [
+   "2026-12-16",
+   "2026-12-22"
+  ],
+  "promoted": true,
+  "challenger": {
+   "forecasts": 1620,
+   "appearances": 1154,
+   "brier": 0.11873021307004343,
+   "minutes_mae": 4.48091206902362,
+   "minutes_coverage": 0.7980935875216638,
+   "minutes_width": 14.188795168863265,
+   "minutes_pinball": 1.4283824142243173,
+   "points_mae": 4.380654415053304,
+   "points_coverage": 0.8206239168110918,
+   "points_width": 13.975864158064997,
+   "points_pinball": 1.3504661196422119
+  }
+ }
+]
