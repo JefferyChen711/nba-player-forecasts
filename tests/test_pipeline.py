@@ -113,9 +113,14 @@ def test_alerts_on_bad_coverage(ready):
 def test_missing_games(league):
     box, games = league
     last = box.game_id.max()
-    now = games[games.game_id == last].game_date_time.iloc[0] + pd.Timedelta(hours=12)
-    assert monitor.missing_games(box, games, now) == []
-    assert len(monitor.missing_games(box[box.game_id != last], games, now)) == 1
+    next_day = games[games.game_id == last].game_date.iloc[0].tz_localize("UTC") + pd.Timedelta(
+        days=1
+    )
+    late, early = next_day + pd.Timedelta(hours=15), next_day + pd.Timedelta(hours=10)
+    assert monitor.missing_games(box, games, late) == []
+    without = box[box.game_id != last]
+    assert len(monitor.missing_games(without, games, late)) == 1
+    assert monitor.missing_games(without, games, early) == []  # before the source refreshes
 
 
 def test_api(ready):

@@ -1,9 +1,12 @@
 name: Nightly forecast
 on:
   schedule:
-    # The source refreshes around 12:40 UTC. The second run covers a late refresh.
-    - cron: "17 14 * * *"
-    - cron: "17 16 * * *"
+    # The source refreshes around 12:40 UTC, and the first tip-off can be at 17:00 UTC. GitHub has
+    # started these runs over five hours late, so the early ones leave room for that. Reruns are safe.
+    - cron: "43 8 * * *"
+    - cron: "13 11 * * *"
+    - cron: "53 12 * * *"
+    - cron: "23 15 * * *"
   workflow_dispatch:
 permissions:
   contents: write

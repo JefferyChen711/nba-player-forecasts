@@ -12,7 +12,8 @@ PSI_LIMIT = 0.20
 MIN_APPEARANCES = 300
 WINDOW_DAYS = 28
 DRIFT_DAYS = 14
-SOURCE_LAG = pd.Timedelta(hours=9)
+# The source refreshes around 12:40 UTC on the day after a game.
+BOX_SCORE_DUE = pd.Timedelta(days=1, hours=14)
 MIN_DRIFT_ROWS = 1500  # about a week of games, so opening night cannot raise an alert
 # Player features only. Team and calendar features take few distinct values in two weeks, and
 # crossed the limit in most of the backtest while the model stayed accurate.
@@ -46,7 +47,7 @@ def feature_drift(panel: pd.DataFrame) -> dict:
 def missing_games(box: pd.DataFrame, games: pd.DataFrame, now: pd.Timestamp) -> list[str]:
     """Games that should have a box score by now but do not."""
     season = games[games.season == games.season.max()]
-    due = season[season.game_date_time < now - SOURCE_LAG]
+    due = season[season.game_date.dt.tz_localize("UTC") + BOX_SCORE_DUE < now]
     late = due[~due.game_id.isin(box.game_id)]
     return [
         f"{d:%Y-%m-%d} {a}@{h}"
