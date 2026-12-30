@@ -20,5 +20,40 @@
    "points_width": 13.975864158064997,
    "points_pinball": 1.3504661196422119
   }
+ },
+ {
+  "date": "2026-12-30",
+  "reason": "weekly",
+  "holdout": [
+   "2026-12-23",
+   "2026-12-29"
+  ],
+  "promoted": true,
+  "challenger": {
+   "forecasts": 1592,
+   "appearances": 1172,
+   "brier": 0.12118389165071557,
+   "minutes_mae": 4.53940567498994,
+   "minutes_coverage": 0.7994880546075085,
+   "minutes_width": 14.260482147304764,
+   "minutes_pinball": 1.431069827461812,
+   "points_mae": 4.370776533441839,
+   "points_coverage": 0.7773037542662116,
+   "points_width": 13.669327912407379,
+   "points_pinball": 1.3561078555804051
+  },
+  "champion": {
+   "forecasts": 1592,
+   "appearances": 1172,
+   "brier": 0.12114953065357986,
+   "minutes_mae": 4.537044582218568,
+   "minutes_coverage": 0.8046075085324232,
+   "minutes_width": 14.359660321318135,
+   "minutes_pinball": 1.430982437173913,
+   "points_mae": 4.368694688125938,
+   "points_coverage": 0.7841296928327645,
+   "points_width": 13.722817947219395,
+   "points_pinball": 1.355482287840207
+  }
  }
 ]

@@ -1,25 +1,25 @@
 {
- "checked_at": "2026-12-29T21:52:52Z",
+ "checked_at": "2026-12-30T16:29:38Z",
  "last_28_days": {
-  "forecasts": 876,
-  "appearances": 637,
-  "brier": 0.12451804908675798,
-  "minutes_mae": 4.361852433281005,
-  "minutes_coverage": 0.8367346938775511,
-  "minutes_width": 14.424332810047098,
-  "minutes_pinball": 1.376180010465725,
-  "points_mae": 4.276295133437991,
-  "points_coverage": 0.8084772370486656,
-  "points_width": 13.655729984301415,
-  "points_pinball": 1.3384458398744112
+  "forecasts": 1145,
+  "appearances": 837,
+  "brier": 0.12254730393013101,
+  "minutes_mae": 4.400477897252091,
+  "minutes_coverage": 0.8291517323775388,
+  "minutes_width": 14.39199522102748,
+  "minutes_pinball": 1.3941497411389883,
+  "points_mae": 4.354599761051374,
+  "points_coverage": 0.8004778972520908,
+  "points_width": 13.713022700119474,
+  "points_pinball": 1.352242134607726
  },
  "drift": {
-  "min_ewm10": 0.0157,
-  "pts_ewm10": 0.0047,
-  "min_std10": 0.03,
+  "min_ewm10": 0.0142,
+  "pts_ewm10": 0.004,
+  "min_std10": 0.025,
   "ppm_ewm20": 0.0031,
-  "fg3a_ewm10": 0.0045,
-  "fta_ewm10": 0.0185
+  "fg3a_ewm10": 0.0054,
+  "fta_ewm10": 0.0181
  },
  "missing_games": [],
  "alerts": []
