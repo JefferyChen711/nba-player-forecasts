@@ -6,6 +6,7 @@ from pathlib import Path
 ROOT = Path(os.environ.get("NBAFORECAST_ROOT", Path.cwd()))
 RAW = ROOT / "data" / "raw"
 FORECASTS = ROOT / "data" / "forecasts"
+INJURIES = ROOT / "data" / "injuries"
 SCORED = ROOT / "data" / "live_scored.csv"
 MONITORING = ROOT / "data" / "monitoring.json"
 BACKTEST = ROOT / "data" / "backtest.json"

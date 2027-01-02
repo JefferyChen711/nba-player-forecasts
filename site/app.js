@@ -33,7 +33,8 @@ function drawSlate({ date, forecasts }) {
   $("game").append(el("option", { value: "", textContent: "All games" }), ...games.map((g) => el("option", { value: g, textContent: g })));
   const max = Math.ceil(Math.max(...forecasts.map((r) => r.points_hi)) / 10) * 10;
   $("axis-max").textContent = max;
-  const sorted = [...forecasts].sort((a, b) => b.points - a.points);
+  const out = (r) => ["Out", "Doubtful"].includes(r.injury_status);
+  const sorted = [...forecasts].sort((a, b) => out(a) - out(b) || b.points - a.points);
   let all = false;
   const render = () => {
     const q = $("search").value.trim().toLowerCase();
@@ -50,7 +51,7 @@ function drawSlate({ date, forecasts }) {
       return el("tr", {},
         el("td", {}, `${r.player} `, el("span", { className: "sub", textContent: r.team })),
         el("td", { textContent: label(r) }),
-        el("td", { className: "num", textContent: pct(r.p_play) }),
+        el("td", { className: "num" }, `${pct(r.p_play)} `, el("span", { className: "sub", textContent: ["Not listed", "No report", null, undefined].includes(r.injury_status) ? "" : r.injury_status })),
         cell(r.minutes.toFixed(1), r.minutes_lo.toFixed(0), r.minutes_hi.toFixed(0)),
         cell(r.points.toFixed(1), r.points_lo.toFixed(0), r.points_hi.toFixed(0)),
         el("td", {}, range));
@@ -120,8 +121,24 @@ function drawBacktest(b) {
   $("baselines").append(
     el("thead", {}, el("tr", {}, el("th", { textContent: "Forecast" }), el("th", { className: "num", textContent: "Minutes" }), el("th", { className: "num", textContent: "Points" }))),
     el("tbody", {}, row("This model", m.minutes_mae, m.points_mae),
+      row("This model without injury news", b.without_injury_news.minutes_mae, b.without_injury_news.points_mae),
       row("Last 10 games average", base.last_10_average.minutes, base.last_10_average.points),
       row("Season average", base.season_average.minutes, base.season_average.points)));
+}
+
+function drawDecisions(d) {
+  const avg = d.gain_over["10-game average"], report = d.gain_over["10-game average + injury report"];
+  const signed = (x) => `${x >= 0 ? "+" : "−"}${Math.abs(x).toFixed(1)}`;
+  const range = (g) => `${signed(g.points)} (${signed(g.low)} to ${signed(g.high)})`;
+  const row = (name, points, gain) => el("tr", {}, el("td", { textContent: name }), el("td", { className: "num", textContent: points.toFixed(1) }), el("td", { className: "num", textContent: gain }));
+  const p = d.points_per_lineup;
+  $("decisions").append(
+    el("thead", {}, el("tr", {}, el("th", { textContent: "How starters are picked" }), el("th", { className: "num", textContent: "Points per day" }), el("th", { className: "num", textContent: "Forecast's edge (95% interval)" }))),
+    el("tbody", {}, row("Forecast", p.Forecast, "—"),
+      row("10-game average, skipping injured players", p["10-game average + injury report"], range(report)),
+      row("10-game average", p["10-game average"], range(avg)),
+      row("Perfect hindsight", p["Best possible"], "—")));
+  $("decisions-note").textContent = `Simulated: ${d.leagues * d.teams} drafted fantasy rosters over ${d.days} game days. Each starts ${d.starters} of its ${d.roster} players a day and is paid in real points.`;
 }
 
 function drawHealth({ monitoring, model, retraining }) {
@@ -137,6 +154,7 @@ Promise.all(["slate", "live", "backtest"].map(load)).then(([slate, live, backtes
   drawSlate(slate);
   drawLive(live);
   drawBacktest(backtest);
+  drawDecisions(backtest.decisions);
   drawHealth(live);
 }).catch((error) => {
   console.error(error);

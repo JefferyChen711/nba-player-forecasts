@@ -9,6 +9,7 @@ and no way for a game's own result to reach its features.
 import numpy as np
 import pandas as pd
 
+from . import injuries
 from .config import CANDIDATE_DAYS, CANDIDATE_GAMES
 
 PLAYER_FEATURES = [
@@ -23,7 +24,11 @@ GAME_FEATURES = [
     "playoffs", "team_game_no", "team_pts_ewm", "team_pace_ewm", "opp_allowed_ewm", "opp_pace_ewm",
     "teammate_min_out", "min_share", "pos_code",
 ]  # fmt: skip
-FEATURES = PLAYER_FEATURES + GAME_FEATURES
+INJURY_FEATURES = [
+    "inj_status", "inj_g_league", "inj_team_out", "inj_new_min_out", "inj_new_pts_out",
+    "inj_min_questionable",
+]  # fmt: skip
+FEATURES = PLAYER_FEATURES + GAME_FEATURES + INJURY_FEATURES
 
 
 def _ewm(df: pd.DataFrame, key: str, col: str, halflife: float) -> pd.Series:
@@ -116,7 +121,52 @@ def team_states(box: pd.DataFrame, tg: pd.DataFrame) -> pd.DataFrame:
     return t.drop(columns=["points", "poss", "allowed", "opp_poss", "pace"])
 
 
-def build_panel(box: pd.DataFrame, games: pd.DataFrame) -> pd.DataFrame:
+def add_injury_news(panel: pd.DataFrame, games: pd.DataFrame, news: pd.DataFrame) -> pd.DataFrame:
+    """Status of each player and of his teammates, from the last report before tip-off.
+
+    Everything stays NaN when a team had not filed, so "unknown" never looks like "healthy".
+    """
+    names = pd.concat(
+        [
+            games[[f"{side}_id", f"{side}_display_name"]].set_axis(["id", "name"], axis=1)
+            for side in ("home", "away")
+        ]
+    ).drop_duplicates("id", keep="last")
+    team = panel.team_id.map(names.set_index("id").name.map(injuries.team_key))
+    key = panel.game_date.dt.strftime("%Y-%m-%d ") + team
+    n = news.assign(
+        key=pd.to_datetime(news.game_date).dt.strftime("%Y-%m-%d ")
+        + news.team.map(injuries.team_key).astype(str)
+    )
+    filed = key.isin(n.key[n.player == injuries.SUBMITTED])
+    listed = n[n.status.notna()].copy()
+    listed["who"] = listed.key + " " + listed.player.map(injuries.name_key).astype(str)
+    listed = listed.drop_duplicates("who", keep="last").set_index("who")
+    unique = panel.athlete_display_name.drop_duplicates()
+    short = dict(zip(unique, unique.map(injuries.name_key), strict=True))
+    who = key + " " + panel.athlete_display_name.map(short)
+
+    code = who.map(listed.status.map(injuries.STATUS_CODE).astype(float))
+    panel["inj_status"] = code.fillna(injuries.NOT_LISTED).where(filed)
+    panel["inj_g_league"] = (who.map(listed.category) == "g_league").astype(float).where(filed)
+
+    out = panel.inj_status <= injuries.STATUS_CODE["Doubtful"]
+    new = out & (panel.team_games_missed == 0)  # played last time, so form does not show it yet
+    maybe = panel.inj_status == injuries.STATUS_CODE["Questionable"]
+    side = [panel.game_id, panel.team_id]
+    for name, minutes in [
+        ("inj_team_out", panel.min_ewm10.where(out, 0.0)),
+        ("inj_new_min_out", panel.min_ewm10.where(new, 0.0)),
+        ("inj_new_pts_out", panel.pts_ewm10.where(new, 0.0)),
+        ("inj_min_questionable", panel.min_ewm10.where(maybe, 0.0)),
+    ]:
+        panel[name] = (minutes.groupby(side).transform("sum") - minutes).where(filed)
+    return panel
+
+
+def build_panel(
+    box: pd.DataFrame, games: pd.DataFrame, news: pd.DataFrame | None = None
+) -> pd.DataFrame:
     """One row per (game, candidate player), for finished and scheduled games alike.
 
     A candidate is anyone last listed by the team in the past two weeks who has already played
@@ -161,6 +211,8 @@ def build_panel(box: pd.DataFrame, games: pd.DataFrame) -> pd.DataFrame:
     total = active.groupby(side).transform("sum")
     panel["min_share"] = panel.min_ewm10 / total.where(total > 0)
     panel["pos_code"] = panel.position.map({"G": 0, "F": 1, "C": 2}).astype(float)
+
+    panel = add_injury_news(panel, games, injuries.load() if news is None else news)
 
     labels = box[["game_id", "athlete_id", "played", "minutes", "points"]]
     panel = panel.merge(labels, on=["game_id", "athlete_id"], how="left")

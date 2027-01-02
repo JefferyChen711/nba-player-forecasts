@@ -19,6 +19,7 @@ BOX_COLUMNS = [
 GAME_COLUMNS = [
     "game_id", "season", "season_type", "game_date", "game_date_time", "status_type_completed",
     "status_type_name", "home_id", "away_id", "home_abbreviation", "away_abbreviation",
+    "home_display_name", "away_display_name",
 ]  # fmt: skip
 
 

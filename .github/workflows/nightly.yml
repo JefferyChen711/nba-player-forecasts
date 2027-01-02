@@ -7,6 +7,10 @@ on:
     - cron: "13 11 * * *"
     - cron: "53 12 * * *"
     - cron: "23 15 * * *"
+    # Later runs pick up injury news closer to evening tip-offs.
+    - cron: "37 16 * * *"
+    - cron: "47 17 * * *"
+    - cron: "17 19 * * *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -28,6 +32,8 @@ jobs:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: pyproject.toml
+      - name: Install the PDF reader for injury reports
+        run: sudo apt-get update -q && sudo apt-get install -yq poppler-utils
       - run: pip install -e .
       - run: nbaforecast nightly
       - name: Save forecasts, scores and model

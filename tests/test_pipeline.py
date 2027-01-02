@@ -2,8 +2,10 @@ import pandas as pd
 import pytest
 from fastapi.testclient import TestClient
 
-from nbaforecast import api, config, features, monitor, pipeline
+from nbaforecast import api, config, features, injuries, monitor, pipeline
 from nbaforecast.model import ForecastModel
+
+NO_NEWS = pd.DataFrame(columns=injuries.COLUMNS)
 
 
 @pytest.fixture
@@ -64,7 +66,7 @@ def test_pending_game_does_not_look_like_a_missed_game(ready):
     pending = games[games.game_date == box.game_date.max()]
     before = box[~box.game_id.isin(pending.game_id)]
     now = pending.game_date_time.max() + pd.Timedelta(hours=1)
-    panel = features.build_panel(before, pipeline.known_games(before, games, now))
+    panel = features.build_panel(before, pipeline.known_games(before, games, now), NO_NEWS)
     slate = panel[panel.game_id.isin(pipeline.next_slate(games, now).game_id)]
     last = before[before.game_date == before.game_date.max()]
     played = slate[slate.athlete_id.isin(last[last.played == 1].athlete_id)]

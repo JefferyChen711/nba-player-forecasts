@@ -3,9 +3,10 @@
 import json
 import logging
 
+import numpy as np
 import pandas as pd
 
-from . import config, data, evaluate, features, monitor
+from . import config, data, decisions, evaluate, features, injuries, monitor
 from .model import ForecastModel
 
 log = logging.getLogger(__name__)
@@ -17,8 +18,11 @@ HISTORY = "history.json"
 FORECAST_COLUMNS = [
     "game_date", "tipoff", "generated_at", "model_trained_through", "game_id", "athlete_id",
     "player", "team", "opponent", "home", "p_play", "minutes", "minutes_lo", "minutes_hi",
-    "points", "points_lo", "points_hi",
+    "points", "points_lo", "points_hi", "injury_status",
 ]  # fmt: skip
+STATUS_LABEL = {code: name for name, code in injuries.STATUS_CODE.items()} | {
+    injuries.NOT_LISTED: "Not listed"
+}
 
 
 def utc_now() -> pd.Timestamp:
@@ -81,8 +85,9 @@ def forecast(panel: pd.DataFrame, games: pd.DataFrame, now: pd.Timestamp) -> pd.
         team=rows.team_id.map(abbr),
         opponent=rows.opp_id.map(abbr),
         home=rows.home.astype(int),
+        injury_status=rows.inj_status.map(STATUS_LABEL).fillna("No report"),
     )[FORECAST_COLUMNS]
-    out = out.round({"p_play": 3} | {c: 1 for c in FORECAST_COLUMNS[11:]})
+    out = out.round({"p_play": 3} | {c: 1 for c in FORECAST_COLUMNS[11:17]})
 
     path = config.FORECASTS / f"{out.game_date.iloc[0]}.csv"
     if path.exists():
@@ -171,6 +176,8 @@ def retrain_reason(alerts: list[dict], today: pd.Timestamp, last_game: pd.Timest
     if today - last_game > pd.Timedelta(days=HOLDOUT_DAYS):
         return None  # off season
     history = read_json(config.MODEL_DIR.parent / HISTORY, [])
+    if ForecastModel.load(config.MODEL_DIR).feature_names() != features.FEATURES:
+        return "new features"
     age = (today - pd.Timestamp(history[-1]["date"])).days if history else 999
     if age >= RETRAIN_EVERY_DAYS:
         return "weekly"
@@ -208,6 +215,9 @@ def backtest(seasons: list[int]) -> dict:
     panel = features.build_panel(box, games)
     result = evaluate.walk_forward(panel, seasons)
     summary = evaluate.report(result, panel, seasons)
+    blind = panel.assign(**{f: np.nan for f in features.INJURY_FEATURES})
+    summary["without_injury_news"] = evaluate.metrics(evaluate.walk_forward(blind, seasons))
+    summary["decisions"] = decisions.report(result, panel, seasons)
     write_json(config.BACKTEST, summary)
     return summary
 
@@ -217,6 +227,7 @@ def nightly(now: pd.Timestamp | None = None) -> dict:
     today = now.tz_convert(config.TIMEZONE).tz_localize(None).normalize()
     data.ingest(config.current_season(today))
     box, games = data.load()
+    has_news = injuries.update(games, now)
     panel = features.build_panel(box, known_games(box, games, now))
     scored = score(box)
     status = monitor.check(
@@ -225,6 +236,9 @@ def nightly(now: pd.Timestamp | None = None) -> dict:
         monitor.feature_drift(panel),
         monitor.missing_games(box, games, now),
     )
+    if not has_news and len(next_slate(games, now)):
+        detail = "No injury report could be read"
+        status["alerts"].append({"kind": "freshness", "detail": detail})
     status = {"checked_at": now.strftime("%Y-%m-%dT%H:%M:%SZ")} | status
     write_json(config.MONITORING, status)
     for alert in status["alerts"]:

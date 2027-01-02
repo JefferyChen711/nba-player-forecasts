@@ -16,18 +16,38 @@ trained only on earlier games (36,778 player appearances).
 
 | Average miss | Minutes | Points |
 | --- | --- | --- |
-| **This model** | **4.63** | **4.44** |
+| **This model** | **4.49** | **4.39** |
+| This model without injury news | 4.63 | 4.44 |
 | Last 10 games average | 5.15 | 4.66 |
 | Season average | 5.22 | 4.67 |
-| Gain over the 10-game average | 10.1% | 4.8% |
+| Gain over the 10-game average | 12.8% | 5.9% |
 
 | 80% range | Minutes | Points |
 | --- | --- | --- |
 | Results inside the range | 80.7% | 80.5% |
-| Average width | 15.0 | 14.4 |
+| Average width | 14.5 | 14.2 |
 | Width of 10-game average ± spread, at similar coverage | 16.9 | 14.8 |
 
-The play probability has a Brier score of 0.122, against 0.205 for always guessing the average rate.
+The play probability has a Brier score of 0.079, against 0.122 without injury news and
+0.205 for always guessing the average rate. Lower is better.
+
+The backtest reads the 5:30 p.m. Eastern injury report, or an earlier one for earlier games. With reports from
+1:30 p.m. or before, the Brier score is 0.088 and the average misses are 4.52 and 4.40.
+
+### Does it lead to better decisions?
+
+A simulated fantasy season: 1,000 drafted rosters, 216 game days, 5 starters a day from 13 players, paid in real
+points. Same rosters for every strategy.
+
+| How starters are picked | Points per day | Forecast's edge (95% interval) |
+| --- | --- | --- |
+| **Forecast** | **88.9** | |
+| 10-game average, skipping players listed as out | 88.1 | 0.8 (0.7 to 1.0) |
+| 10-game average | 80.6 | 8.3 (7.5 to 9.1) |
+| Perfect hindsight | 93.4 | |
+
+Most of the gain over a plain average comes from knowing who will play. Against someone who also checks the
+injury report, the edge is small but consistent.
 
 These are backtest numbers. Live results are kept apart in `data/live_scored.csv` and on the
 dashboard. Only forecasts generated before tip-off count, and the commit history shows when each was saved.
@@ -52,7 +72,10 @@ flowchart LR
   models for the 10th, 50th and 90th percentiles give minutes and points.
 - **Ranges:** conformalized quantile regression on the latest 45 game days, done separately for low, medium
   and high minute players.
-- **Features:** 37, covering recent form, stability, role, availability, rest, opponent and teammates' missed games.
+- **Features:** 43, covering recent form, stability, role, availability, rest, opponent, teammates' missed
+  games and the official injury report.
+- **Injury news:** the league's PDF reports since October 2021. Each game uses the latest report from at least an
+  hour before tip-off. A team that has not filed is "unknown", not "healthy".
 - **Leakage:** training and serving share one feature function. A test deletes all later results and
   checks that no feature moves.
 - **Monitoring:** alerts when 28-day coverage is over 6 points from 80%, error is over 10% above the
@@ -65,6 +88,7 @@ flowchart LR
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -e '.[dev]'
+# Injury reports need `pdftotext` (poppler-utils).
 nbaforecast nightly     # ingest, score, monitor, retrain if due, forecast
 nbaforecast backtest    # takes a few minutes
 pytest
@@ -77,7 +101,7 @@ The API:
 docker build -t nbaforecast . && docker run -p 8000:8000 nbaforecast
 curl 'localhost:8000/forecasts?team=LAL'
 curl -X POST localhost:8000/what-if -H 'content-type: application/json' \
-  -d '{"athlete_id": 5104157, "changes": {"min_ewm3": 24}}'
+  -d '{"athlete_id": 5104157, "changes": {"inj_new_min_out": 35}}'
 ```
 
 Interactive docs are at `localhost:8000/docs`. `render.yaml` deploys the same image to Render.
@@ -86,15 +110,17 @@ Interactive docs are at `localhost:8000/docs`. `render.yaml` deploys the same im
 
 | Path | Contents |
 | --- | --- |
-| `src/nbaforecast` | `data`, `features`, `model`, `evaluate`, `monitor`, `pipeline`, `api` |
+| `src/nbaforecast` | `data`, `injuries`, `features`, `model`, `evaluate`, `decisions`, `monitor`, `pipeline`, `api` |
 | `data/forecasts` | One file per game date, saved before tip-off |
+| `data/injuries` | Player statuses parsed from the official injury reports |
 | `models` | Current champion, and a log of every training run |
 | `site` | Static dashboard |
 | `.github/workflows` | Tests and Docker smoke test on every push, and the daily run |
 
 ## Limits
 
-- Same-day injury news is not used, so a late scratch is missed.
+- News after the last run is missed, and GitHub can start scheduled runs hours late.
+- The fantasy test pays for points only, and its rosters are simulated.
 - A player gets no forecast for his first game of the season, or his first after a trade.
 - `what-if` changes only the features you pass. It does not recompute related ones.
 

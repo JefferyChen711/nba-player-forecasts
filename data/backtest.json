@@ -8,42 +8,42 @@
  "model": {
   "forecasts": 51578,
   "appearances": 36778,
-  "brier": 0.12175452884466646,
-  "minutes_mae": 4.629164474440311,
-  "minutes_coverage": 0.806732285605525,
-  "minutes_width": 15.0069556827496,
-  "minutes_pinball": 1.4690965251301398,
-  "points_mae": 4.436193728110172,
-  "points_coverage": 0.8048017836750231,
-  "points_width": 14.353921217253761,
-  "points_pinball": 1.3884302232683086
+  "brier": 0.07852119052409895,
+  "minutes_mae": 4.48922154510226,
+  "minutes_coverage": 0.8067050954374898,
+  "minutes_width": 14.54701339725573,
+  "minutes_pinball": 1.4230037766238433,
+  "points_mae": 4.3867521303135195,
+  "points_coverage": 0.8049921148512698,
+  "points_width": 14.24488174306726,
+  "points_pinball": 1.3730451360187903
  },
  "by_season": {
   "2026": {
    "forecasts": 39297,
    "appearances": 27737,
-   "brier": 0.12368239201724374,
-   "minutes_mae": 4.69703541490271,
-   "minutes_coverage": 0.8053502541731261,
-   "minutes_width": 15.161903523572068,
-   "minutes_pinball": 1.4894318073761026,
-   "points_mae": 4.453101183382426,
-   "points_coverage": 0.8048094602877024,
-   "points_width": 14.437978911554898,
-   "points_pinball": 1.3954824298427455
+   "brier": 0.07878394298760624,
+   "minutes_mae": 4.541552169016721,
+   "minutes_coverage": 0.8062515773154991,
+   "minutes_width": 14.685131106169019,
+   "minutes_pinball": 1.4397812181362017,
+   "points_mae": 4.398042067959432,
+   "points_coverage": 0.8045931427335328,
+   "points_width": 14.309428367602383,
+   "points_pinball": 1.3783627209008016
   },
   "2027": {
    "forecasts": 12281,
    "appearances": 9041,
-   "brier": 0.11558571204694894,
-   "minutes_mae": 4.420942344631049,
-   "minutes_coverage": 0.810972237584338,
-   "minutes_width": 14.531589212127669,
-   "minutes_pinball": 1.4067096515922275,
-   "points_mae": 4.384323128963341,
-   "points_coverage": 0.8047782324964052,
-   "points_width": 14.096039537480445,
-   "points_pinball": 1.3667946681576844
+   "brier": 0.07768042970995956,
+   "minutes_mae": 4.328675751991387,
+   "minutes_coverage": 0.8080964495077978,
+   "minutes_width": 14.123280304442115,
+   "minutes_pinball": 1.371532048360567,
+   "points_mae": 4.3521155856298925,
+   "points_coverage": 0.8062161265346753,
+   "points_width": 14.046858324780489,
+   "points_pinball": 1.3567312490735024
   }
  },
  "by_month": [
@@ -51,210 +51,210 @@
    "month": "2025-10",
    "forecasts": 1662,
    "appearances": 1354,
-   "brier": 0.10306110183847338,
-   "minutes_mae": 4.542854685248151,
-   "minutes_coverage": 0.8257016248153619,
-   "minutes_width": 15.949610200258954,
-   "minutes_pinball": 1.4557882623735043,
-   "points_mae": 4.5307732727176795,
-   "points_coverage": 0.8153618906942393,
-   "points_width": 14.716315712801084,
-   "points_pinball": 1.434097140115852
+   "brier": 0.07046717358314039,
+   "minutes_mae": 4.503148088097877,
+   "minutes_coverage": 0.8227474150664698,
+   "minutes_width": 15.374550638376126,
+   "minutes_pinball": 1.4434518669591512,
+   "points_mae": 4.512926140107867,
+   "points_coverage": 0.8028064992614475,
+   "points_width": 14.419673264786336,
+   "points_pinball": 1.4256028764557394
   },
   {
    "month": "2025-11",
    "forecasts": 6464,
    "appearances": 4681,
-   "brier": 0.11590794640116152,
-   "minutes_mae": 4.558888718056506,
-   "minutes_coverage": 0.8226874599444564,
-   "minutes_width": 15.186842381279305,
-   "minutes_pinball": 1.4540439950197044,
-   "points_mae": 4.400487985729727,
-   "points_coverage": 0.8107242042298655,
-   "points_width": 14.5560223229561,
-   "points_pinball": 1.3888351524656721
+   "brier": 0.07505891316978736,
+   "minutes_mae": 4.445359588489212,
+   "minutes_coverage": 0.825464644306772,
+   "minutes_width": 14.965305175063884,
+   "minutes_pinball": 1.4191240705725197,
+   "points_mae": 4.364095017069507,
+   "points_coverage": 0.8124332407605213,
+   "points_width": 14.46716871693173,
+   "points_pinball": 1.3778172766084242
   },
   {
    "month": "2025-12",
    "forecasts": 5896,
    "appearances": 4199,
-   "brier": 0.11582390666118643,
-   "minutes_mae": 4.641110569154288,
-   "minutes_coverage": 0.7978090021433675,
-   "minutes_width": 14.672623085232,
-   "minutes_pinball": 1.4750634240848888,
-   "points_mae": 4.535489037765917,
-   "points_coverage": 0.7985234579661824,
-   "points_width": 14.420948262625862,
-   "points_pinball": 1.4213591432588846
+   "brier": 0.07110608557702879,
+   "minutes_mae": 4.526223571022342,
+   "minutes_coverage": 0.7942367230292927,
+   "minutes_width": 14.334268268601262,
+   "minutes_pinball": 1.4409745945030021,
+   "points_mae": 4.501516808857466,
+   "points_coverage": 0.7970945463205525,
+   "points_width": 14.382311870879388,
+   "points_pinball": 1.4113639621506593
   },
   {
    "month": "2026-01",
    "forecasts": 6951,
    "appearances": 4917,
-   "brier": 0.11873613497427803,
-   "minutes_mae": 4.495158291731457,
-   "minutes_coverage": 0.8191986983933293,
-   "minutes_width": 14.909213634747429,
-   "minutes_pinball": 1.42966289825872,
-   "points_mae": 4.298419568520351,
-   "points_coverage": 0.8157413056741916,
-   "points_width": 14.612399586228452,
-   "points_pinball": 1.345091199311506
+   "brier": 0.07388969122735718,
+   "minutes_mae": 4.331964967805432,
+   "minutes_coverage": 0.8263168598739069,
+   "minutes_width": 14.600954321494516,
+   "minutes_pinball": 1.3762454986764363,
+   "points_mae": 4.253861386413598,
+   "points_coverage": 0.8175716900549115,
+   "points_width": 14.353914725791823,
+   "points_pinball": 1.3281666785776156
   },
   {
    "month": "2026-02",
    "forecasts": 4999,
    "appearances": 3462,
-   "brier": 0.1311850205086515,
-   "minutes_mae": 4.813688077296859,
-   "minutes_coverage": 0.7963604852686309,
-   "minutes_width": 14.867705642127433,
-   "minutes_pinball": 1.518963545993908,
-   "points_mae": 4.546865081057682,
-   "points_coverage": 0.7853841709994223,
-   "points_width": 14.05903738726975,
-   "points_pinball": 1.4121330155480993
+   "brier": 0.08456663898805374,
+   "minutes_mae": 4.678098846422276,
+   "minutes_coverage": 0.7920277296360485,
+   "minutes_width": 14.340769844065129,
+   "minutes_pinball": 1.4712793806909215,
+   "points_mae": 4.485315471018254,
+   "points_coverage": 0.7836510687463893,
+   "points_width": 14.001224248343867,
+   "points_pinball": 1.393343205888308
   },
   {
    "month": "2026-03",
    "forecasts": 7406,
    "appearances": 5077,
-   "brier": 0.13631842690771545,
-   "minutes_mae": 4.692402988836305,
-   "minutes_coverage": 0.7963364191451645,
-   "minutes_width": 15.048295210153068,
-   "minutes_pinball": 1.475274745966364,
-   "points_mae": 4.482192095477674,
-   "points_coverage": 0.8109119558794564,
-   "points_width": 14.492897408237233,
-   "points_pinball": 1.400631329649075
+   "brier": 0.0823854954482809,
+   "minutes_mae": 4.5500353845275825,
+   "minutes_coverage": 0.7957455190072877,
+   "minutes_width": 14.390815745695702,
+   "minutes_pinball": 1.42654192631959,
+   "points_mae": 4.433923084443045,
+   "points_coverage": 0.8036241875123105,
+   "points_width": 14.34252440505034,
+   "points_pinball": 1.3865698754134554
   },
   {
    "month": "2026-04",
    "forecasts": 4616,
    "appearances": 3086,
-   "brier": 0.1374407711300732,
-   "minutes_mae": 5.322667068652375,
-   "minutes_coverage": 0.7806221646143876,
-   "minutes_width": 16.570298421802644,
-   "minutes_pinball": 1.6875464024946318,
-   "points_mae": 4.613698318752018,
-   "points_coverage": 0.7939079714841218,
-   "points_width": 14.6437451184628,
-   "points_pinball": 1.450257423347358
+   "brier": 0.08743517699401337,
+   "minutes_mae": 4.917332539391245,
+   "minutes_coverage": 0.7867790019442644,
+   "minutes_width": 15.531215737283112,
+   "minutes_pinball": 1.5665535270514468,
+   "points_mae": 4.4514258684451,
+   "points_coverage": 0.8058976020738821,
+   "points_width": 14.529306606750914,
+   "points_pinball": 1.4012180275660657
   },
   {
    "month": "2026-05",
    "forecasts": 1153,
    "appearances": 862,
-   "brier": 0.1053715495000056,
-   "minutes_mae": 4.547577635835126,
-   "minutes_coverage": 0.808584686774942,
-   "minutes_width": 14.527950186973376,
-   "minutes_pinball": 1.437910798094646,
-   "points_mae": 3.9916455976307548,
-   "points_coverage": 0.8039443155452436,
-   "points_width": 12.973287617339171,
-   "points_pinball": 1.246745835007558
+   "brier": 0.09887110283492181,
+   "minutes_mae": 4.549606425182793,
+   "minutes_coverage": 0.8004640371229699,
+   "minutes_width": 14.417762484762054,
+   "minutes_pinball": 1.4322656965281626,
+   "points_mae": 3.985492925489877,
+   "points_coverage": 0.8097447795823666,
+   "points_width": 12.97045845124334,
+   "points_pinball": 1.2505206243570075
   },
   {
    "month": "2026-06",
    "forecasts": 150,
    "appearances": 99,
-   "brier": 0.06873087411467155,
-   "minutes_mae": 3.6938462213210443,
-   "minutes_coverage": 0.8585858585858586,
-   "minutes_width": 14.244072248594199,
-   "minutes_pinball": 1.167070881022849,
-   "points_mae": 4.307687543796173,
-   "points_coverage": 0.8181818181818182,
-   "points_width": 13.883430733190403,
-   "points_pinball": 1.3281993121059446
+   "brier": 0.0688790660765116,
+   "minutes_mae": 3.6808124945732725,
+   "minutes_coverage": 0.8787878787878788,
+   "minutes_width": 14.160624001599578,
+   "minutes_pinball": 1.1624930823884714,
+   "points_mae": 4.240118796139361,
+   "points_coverage": 0.8282828282828283,
+   "points_width": 13.92751403592035,
+   "points_pinball": 1.30735292868306
   },
   {
    "month": "2026-10",
    "forecasts": 1913,
    "appearances": 1541,
-   "brier": 0.10799153080329907,
-   "minutes_mae": 4.537641267340162,
-   "minutes_coverage": 0.791693705386113,
-   "minutes_width": 14.448884244675273,
-   "minutes_pinball": 1.447850822979824,
-   "points_mae": 4.495027958149949,
-   "points_coverage": 0.7975340687865022,
-   "points_width": 14.353686663956674,
-   "points_pinball": 1.4006621949929483
+   "brier": 0.07433482544348474,
+   "minutes_mae": 4.4761182719996855,
+   "minutes_coverage": 0.7936404931862427,
+   "minutes_width": 14.139363405521399,
+   "minutes_pinball": 1.4228554334779915,
+   "points_mae": 4.478653344656926,
+   "points_coverage": 0.7981829980532122,
+   "points_width": 14.288443921300887,
+   "points_pinball": 1.390156892193108
   },
   {
    "month": "2026-11",
    "forecasts": 6390,
    "appearances": 4662,
-   "brier": 0.11773119004973251,
-   "minutes_mae": 4.473345064605793,
-   "minutes_coverage": 0.8123123123123123,
-   "minutes_width": 14.637884225445934,
-   "minutes_pinball": 1.4180689205772683,
-   "points_mae": 4.346624038657541,
-   "points_coverage": 0.8095238095238095,
-   "points_width": 14.130410060792574,
-   "points_pinball": 1.3563864475419407
+   "brier": 0.07856323027208491,
+   "minutes_mae": 4.353965513890664,
+   "minutes_coverage": 0.8082368082368082,
+   "minutes_width": 14.193646418034156,
+   "minutes_pinball": 1.3736868280652714,
+   "points_mae": 4.305652685125376,
+   "points_coverage": 0.8078078078078078,
+   "points_width": 14.06617957218997,
+   "points_pinball": 1.3454877855988852
   },
   {
    "month": "2026-12",
    "forecasts": 3978,
    "appearances": 2838,
-   "brier": 0.1157913591764902,
-   "minutes_mae": 4.271493958296658,
-   "minutes_coverage": 0.8192389006342494,
-   "minutes_width": 14.401885548545705,
-   "minutes_pinball": 1.36571054760472,
-   "points_mae": 4.3861402597699195,
-   "points_coverage": 0.8009161381254405,
-   "points_width": 13.899679565112226,
-   "points_pinball": 1.3655026546472737
+   "brier": 0.07787124051181607,
+   "minutes_mae": 4.2070725831023035,
+   "minutes_coverage": 0.8157152924594785,
+   "minutes_width": 13.998956527018134,
+   "minutes_pinball": 1.3401243952776623,
+   "points_mae": 4.359731989960899,
+   "points_coverage": 0.8079633544749824,
+   "points_width": 13.883941108550424,
+   "points_pinball": 1.3570512316920198
   }
  ],
  "by_minute_group": {
   "low": {
-   "forecasts": 22206,
-   "appearances": 11873,
-   "brier": 0.17667736622503824,
-   "minutes_mae": 5.1395158776919345,
-   "minutes_coverage": 0.8064516129032258,
-   "minutes_width": 16.932773927674198,
-   "minutes_pinball": 1.608050692258858,
-   "points_mae": 3.2216532963338556,
-   "points_coverage": 0.8033352985766024,
-   "points_width": 10.193976256121532,
-   "points_pinball": 0.9958237977372741
+   "forecasts": 21803,
+   "appearances": 11500,
+   "brier": 0.15172713492966403,
+   "minutes_mae": 4.820344989304337,
+   "minutes_coverage": 0.8076521739130434,
+   "minutes_width": 15.886826340934977,
+   "minutes_pinball": 1.5027006759333352,
+   "points_mae": 3.083997254722334,
+   "points_coverage": 0.8037391304347826,
+   "points_width": 9.781619204276305,
+   "points_pinball": 0.9510300486222726
   },
   "medium": {
-   "forecasts": 15378,
-   "appearances": 12767,
-   "brier": 0.08490879943803553,
-   "minutes_mae": 4.772578483450341,
-   "minutes_coverage": 0.8039476776063288,
-   "minutes_width": 15.424346884652984,
-   "minutes_pinball": 1.5181814739225568,
-   "points_mae": 4.533073757092822,
-   "points_coverage": 0.8059058510221665,
-   "points_width": 14.702123306243058,
-   "points_pinball": 1.4131139559322687
+   "forecasts": 15396,
+   "appearances": 12753,
+   "brier": 0.03022049237912346,
+   "minutes_mae": 4.6721907852444176,
+   "minutes_coverage": 0.8081235787657806,
+   "minutes_width": 15.20041060427079,
+   "minutes_pinball": 1.4842286653220675,
+   "points_mae": 4.462755109353727,
+   "points_coverage": 0.8077315141535325,
+   "points_width": 14.649068075255279,
+   "points_pinball": 1.3918069744359682
   },
   "high": {
-   "forecasts": 13994,
-   "appearances": 12138,
-   "brier": 0.07509146609967823,
-   "minutes_mae": 3.9791093694940627,
-   "minutes_coverage": 0.809935739001483,
-   "minutes_width": 12.684161688954054,
-   "minutes_pinball": 1.281547475241191,
-   "points_mae": 5.5223175719443045,
-   "points_coverage": 0.8050749711649365,
-   "points_width": 18.056798993938276,
-   "points_pinball": 1.7465023006623757
+   "forecasts": 14379,
+   "appearances": 12525,
+   "brier": 0.019235311308959332,
+   "minutes_mae": 3.998896089784352,
+   "minutes_coverage": 0.8043912175648703,
+   "minutes_width": 12.65155444049929,
+   "minutes_pinball": 1.287489577212457,
+   "points_mae": 5.505507825131792,
+   "points_coverage": 0.8033532934131736,
+   "points_width": 17.93134329210536,
+   "points_pinball": 1.7414206872942943
   }
  },
  "baseline_mae": {
@@ -277,5 +277,131 @@
    "width": 14.756914424286096
   }
  },
- "baseline_brier": 0.20461145085787788
+ "baseline_brier": 0.20461145085787788,
+ "without_injury_news": {
+  "forecasts": 51578,
+  "appearances": 36778,
+  "brier": 0.12175452884466646,
+  "minutes_mae": 4.629164474440311,
+  "minutes_coverage": 0.806732285605525,
+  "minutes_width": 15.0069556827496,
+  "minutes_pinball": 1.4690965251301398,
+  "points_mae": 4.436193728110172,
+  "points_coverage": 0.8048017836750231,
+  "points_width": 14.353921217253761,
+  "points_pinball": 1.3884302232683086
+ },
+ "decisions": {
+  "leagues": 100,
+  "teams": 10,
+  "roster": 13,
+  "starters": 5,
+  "days": 216,
+  "points_per_lineup": {
+   "10-game average": 80.6066940692386,
+   "10-game average + injury report": 88.05643160731958,
+   "Forecast": 88.9036009004518,
+   "Best possible": 93.39713650871008
+  },
+  "gain_over": {
+   "10-game average": {
+    "points": 8.296906831213203,
+    "low": 7.504960866958358,
+    "high": 9.102566744361386,
+    "percent": 0.10293074200619644,
+    "gap_closed": 0.6486802055892014
+   },
+   "10-game average + injury report": {
+    "points": 0.8471692931322274,
+    "low": 0.6734370789464635,
+    "high": 1.029430063598205,
+    "percent": 0.009620754301174834,
+    "gap_closed": 0.1586249959086225
+   }
+  },
+  "by_season": {
+   "2026": {
+    "10-game average": {
+     "points": 8.900185614004869,
+     "low": 8.095586584671139,
+     "high": 9.7857019199804,
+     "percent": 0.1119487950427336,
+     "gap_closed": 0.6825203918058032
+    },
+    "10-game average + injury report": {
+     "points": 0.8236647210900404,
+     "low": 0.6748336031771689,
+     "high": 0.9679500189339402,
+     "percent": 0.009404840153469051,
+     "gap_closed": 0.1659391728726993
+    }
+   },
+   "2027": {
+    "10-game average": {
+     "points": 6.530945303404875,
+     "low": 5.12232168792147,
+     "high": 7.84007412342114,
+     "percent": 0.07789811124892991,
+     "gap_closed": 0.5415644274977228
+    },
+    "10-game average + injury report": {
+     "points": 0.9159735858375389,
+     "low": 0.4085148313857401,
+     "high": 1.5538905915687462,
+     "percent": 0.010239540852360056,
+     "gap_closed": 0.14213405653124445
+    }
+   }
+  },
+  "by_starters": {
+   "3": {
+    "10-game average": {
+     "points": 6.928842812148269,
+     "low": 6.2087484848418155,
+     "high": 7.684408111246029,
+     "percent": 0.13277693779521757,
+     "gap_closed": 0.5480807032040352
+    },
+    "10-game average + injury report": {
+     "points": 0.826429911741246,
+     "low": 0.6711444579088096,
+     "high": 0.9743920055651535,
+     "percent": 0.014178754298496205,
+     "gap_closed": 0.1263731770939933
+    }
+   },
+   "5": {
+    "10-game average": {
+     "points": 8.296906831213203,
+     "low": 7.504960866958358,
+     "high": 9.102566744361386,
+     "percent": 0.10293074200619644,
+     "gap_closed": 0.6486802055892014
+    },
+    "10-game average + injury report": {
+     "points": 0.8471692931322274,
+     "low": 0.6734370789464635,
+     "high": 1.029430063598205,
+     "percent": 0.009620754301174834,
+     "gap_closed": 0.1586249959086225
+    }
+   },
+   "8": {
+    "10-game average": {
+     "points": 7.657284904648168,
+     "low": 7.009295145665985,
+     "high": 8.409619886395683,
+     "percent": 0.06326372215515903,
+     "gap_closed": 0.7587690403282067
+    },
+    "10-game average + injury report": {
+     "points": 0.3990677398078488,
+     "low": 0.25480897712463463,
+     "high": 0.5387282501570966,
+     "percent": 0.003110529670736349,
+     "gap_closed": 0.14083899857352294
+    }
+   }
+  }
+ }
 }

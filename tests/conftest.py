@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from nbaforecast import config, data, features
+from nbaforecast import config, data, features, injuries
 
 TEAMS = {1: "AAA", 2: "BBB", 3: "CCC", 4: "DDD"}
 
@@ -32,6 +32,8 @@ def make_league(days=60, future_days=4, seed=0):
                     "away_id": away,
                     "home_abbreviation": TEAMS[home],
                     "away_abbreviation": TEAMS[away],
+                    "home_display_name": f"Team {TEAMS[home]}",
+                    "away_display_name": f"Team {TEAMS[away]}",
                 }  # fmt: skip
             )
             if not done:
@@ -48,7 +50,7 @@ def make_league(days=60, future_days=4, seed=0):
                             "season_type": 2,
                             "game_date": date.date(),
                             "athlete_id": team * 100 + i,
-                            "athlete_display_name": f"Player {team}-{i}",
+                            "athlete_display_name": f"Player {'ABCD'[team - 1]}{'abcdefghij'[i]}",
                             "athlete_position_abbreviation": "GFC"[i % 3],
                             "team_id": team,
                             "team_abbreviation": TEAMS[team],
@@ -73,15 +75,34 @@ def league():
     return make_league()
 
 
+def make_news(box, games):
+    """Every team files at 13:30. The report lists each absent player as Out."""
+    rows = []
+    for g in games[games.status_type_completed].itertuples():
+        when = g.game_date + pd.Timedelta(hours=13, minutes=30)
+        for team, name in [(g.home_id, g.home_display_name), (g.away_id, g.away_display_name)]:
+            rows.append([g.game_date, name, injuries.SUBMITTED, None, None, when])
+            absent = box[(box.game_id == g.game_id) & (box.team_id == team) & (box.played == 0)]
+            rows += [[g.game_date, name, p, "Out", "other", when]
+                     for p in absent.athlete_display_name]  # fmt: skip
+    return pd.DataFrame(rows, columns=injuries.COLUMNS)
+
+
 @pytest.fixture(scope="session")
-def panel(league):
-    return features.build_panel(*league)
+def news(league):
+    return make_news(*league)
+
+
+@pytest.fixture(scope="session")
+def panel(league, news):
+    return features.build_panel(*league, news)
 
 
 @pytest.fixture
 def project(tmp_path, monkeypatch):
     """Point every output path at a temporary folder."""
-    for name in ["RAW", "FORECASTS", "SCORED", "MONITORING", "BACKTEST", "SLATE_FEATURES",
+    for name in ["RAW", "FORECASTS", "SCORED", "INJURIES", "MONITORING", "BACKTEST",
+                 "SLATE_FEATURES",
                  "MODEL_DIR", "SITE_DATA"]:  # fmt: skip
         path = getattr(config, name)
         monkeypatch.setattr(config, name, tmp_path / path.relative_to(config.ROOT))

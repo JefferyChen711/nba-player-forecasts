@@ -73,7 +73,7 @@ class ForecastModel:
                 extra = {"objective": "quantile", "alpha": q}
                 model.boosters[f"{target}_{q}"] = boost(on_court, target, extra)
 
-        raw = model.boosters["play"].predict(calibration[FEATURES])
+        raw = model._raw("play", calibration)
         iso = IsotonicRegression(y_min=0.01, y_max=0.99, out_of_bounds="clip")
         iso.fit(raw, calibration.played)
         model.play_curve = {"x": iso.X_thresholds_.tolist(), "y": iso.y_thresholds_.tolist()}
@@ -86,8 +86,16 @@ class ForecastModel:
         }
         return model
 
+    def feature_names(self) -> list[str]:
+        return self.boosters["play"].feature_name()
+
+    def _raw(self, name: str, rows: pd.DataFrame) -> np.ndarray:
+        """Each booster keeps its own feature list, so an older champion can still be compared."""
+        booster = self.boosters[name]
+        return booster.predict(rows[booster.feature_name()])
+
     def _quantiles(self, rows: pd.DataFrame, target: str) -> np.ndarray:
-        raw = [self.boosters[f"{target}_{q}"].predict(rows[FEATURES]) for q in QUANTILES]
+        raw = [self._raw(f"{target}_{q}", rows) for q in QUANTILES]
         return np.clip(np.sort(np.column_stack(raw), axis=1), 0, None)
 
     def _calibrate_ranges(self, rows: pd.DataFrame) -> None:
@@ -105,7 +113,7 @@ class ForecastModel:
 
     def predict(self, rows: pd.DataFrame) -> pd.DataFrame:
         out = pd.DataFrame(index=rows.index)
-        raw = self.boosters["play"].predict(rows[FEATURES])
+        raw = self._raw("play", rows)
         out["p_play"] = np.interp(raw, self.play_curve["x"], self.play_curve["y"])
         group = None
         for target in TARGETS:
