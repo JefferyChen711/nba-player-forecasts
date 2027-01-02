@@ -5978,56 +5978,125 @@ game_date,team,player,status,category,report_time
 2027-01-01,Washington Wizards,"Sarr, Alex",Questionable,other,2027-01-01 13:30:00
 2027-01-01,Washington Wizards,"Vukcevic, Tristan",Out,other,2027-01-01 13:30:00
 2027-01-01,Washington Wizards,"Watkins, Jamir",Out,other,2027-01-01 13:30:00
-2027-01-02,Atlanta Hawks,(submitted),,,2027-01-01 17:30:00
-2027-01-02,Atlanta Hawks,"Castro, Rafael",Questionable,g_league,2027-01-01 17:30:00
-2027-01-02,Atlanta Hawks,"Dennis, RayJ",Questionable,g_league,2027-01-01 17:30:00
-2027-01-02,Atlanta Hawks,"Gueye, Mouhamed",Out,other,2027-01-01 17:30:00
-2027-01-02,Atlanta Hawks,"Johnson, Jalen",Out,other,2027-01-01 17:30:00
-2027-01-02,Atlanta Hawks,"Landale, Jock",Out,other,2027-01-01 17:30:00
-2027-01-02,Atlanta Hawks,"Newell, Asa",Out,other,2027-01-01 17:30:00
-2027-01-02,Atlanta Hawks,"Veesaar, Henri",Out,other,2027-01-01 17:30:00
-2027-01-02,Atlanta Hawks,"Wiggins, Aaron",Out,other,2027-01-01 17:30:00
-2027-01-02,Atlanta Hawks,"Wilson, Jalen",Questionable,g_league,2027-01-01 17:30:00
-2027-01-02,Boston Celtics,(not submitted),,,2027-01-01 17:30:00
-2027-01-02,Brooklyn Nets,(not submitted),,,2027-01-01 17:30:00
-2027-01-02,Charlotte Hornets,(submitted),,,2027-01-01 17:30:00
-2027-01-02,Charlotte Hornets,"Ajayi, Michael",Out,g_league,2027-01-01 17:30:00
-2027-01-02,Charlotte Hornets,"Hall, PJ",Out,g_league,2027-01-01 17:30:00
-2027-01-02,Charlotte Hornets,"Knueppel, Kon",Out,other,2027-01-01 17:30:00
-2027-01-02,Charlotte Hornets,"White, Coby",Out,other,2027-01-01 17:30:00
-2027-01-02,Chicago Bulls,(submitted),,,2027-01-01 17:30:00
-2027-01-02,Chicago Bulls,"Awaka, Tobe",Out,g_league,2027-01-01 17:30:00
-2027-01-02,Chicago Bulls,"Giddey, Josh",Questionable,other,2027-01-01 17:30:00
-2027-01-02,Chicago Bulls,"Sellers, Jaylin",Out,g_league,2027-01-01 17:30:00
-2027-01-02,Chicago Bulls,"Smith, Jalen",Out,other,2027-01-01 17:30:00
-2027-01-02,Chicago Bulls,"Swain, Dailyn",Out,g_league,2027-01-01 17:30:00
-2027-01-02,Cleveland Cavaliers,(submitted),,,2027-01-01 17:30:00
-2027-01-02,Cleveland Cavaliers,"Allen, Jarrett",Questionable,other,2027-01-01 17:30:00
-2027-01-02,Cleveland Cavaliers,"Austin, Zack",Out,g_league,2027-01-01 17:30:00
-2027-01-02,Cleveland Cavaliers,"Omier, Norchad",Out,g_league,2027-01-01 17:30:00
-2027-01-02,Cleveland Cavaliers,"Tomlin, Nae'Qwan",Out,other,2027-01-01 17:30:00
-2027-01-02,Cleveland Cavaliers,"Tyson, Jaylon",Questionable,other,2027-01-01 17:30:00
-2027-01-02,Cleveland Cavaliers,"Udeh Jr., Ernest",Out,g_league,2027-01-01 17:30:00
-2027-01-02,Dallas Mavericks,(not submitted),,,2027-01-01 17:30:00
-2027-01-02,Denver Nuggets,(not submitted),,,2027-01-01 17:30:00
-2027-01-02,Golden State Warriors,(not submitted),,,2027-01-01 17:30:00
-2027-01-02,Indiana Pacers,(submitted),,,2027-01-01 17:30:00
-2027-01-02,Indiana Pacers,"Haliburton, Tyrese",Out,other,2027-01-01 17:30:00
-2027-01-02,Indiana Pacers,"Jackson, Quenton",Out,other,2027-01-01 17:30:00
-2027-01-02,Indiana Pacers,"Sheppard, Ben",Out,other,2027-01-01 17:30:00
-2027-01-02,Los Angeles Lakers,(not submitted),,,2027-01-01 17:30:00
-2027-01-02,Miami Heat,(not submitted),,,2027-01-01 17:30:00
-2027-01-02,Minnesota Timberwolves,(submitted),,,2027-01-01 17:30:00
-2027-01-02,Minnesota Timberwolves,"Beringer, Joan",Out,other,2027-01-01 17:30:00
-2027-01-02,Minnesota Timberwolves,"Clark, Jaylen",Out,other,2027-01-01 17:30:00
-2027-01-02,Minnesota Timberwolves,"Edwards, Anthony",Out,other,2027-01-01 17:30:00
-2027-01-02,Minnesota Timberwolves,"Hyland, Bones",Out,other,2027-01-01 17:30:00
-2027-01-02,Minnesota Timberwolves,"Kuminga, Jonathan",Out,other,2027-01-01 17:30:00
-2027-01-02,Minnesota Timberwolves,"Shannon Jr, Terrence",Questionable,other,2027-01-01 17:30:00
-2027-01-02,New Orleans Pelicans,(not submitted),,,2027-01-01 17:30:00
-2027-01-02,New York Knicks,(not submitted),,,2027-01-01 17:30:00
-2027-01-02,Oklahoma City Thunder,(not submitted),,,2027-01-01 17:30:00
-2027-01-02,Phoenix Suns,(not submitted),,,2027-01-01 17:30:00
-2027-01-02,Portland Trail Blazers,(not submitted),,,2027-01-01 17:30:00
-2027-01-02,Sacramento Kings,(not submitted),,,2027-01-01 17:30:00
-2027-01-02,Utah Jazz,(not submitted),,,2027-01-01 17:30:00
+2027-01-02,Atlanta Hawks,(submitted),,,2027-01-02 01:30:00
+2027-01-02,Atlanta Hawks,"Castro, Rafael",Questionable,g_league,2027-01-02 01:30:00
+2027-01-02,Atlanta Hawks,"Dennis, RayJ",Questionable,g_league,2027-01-02 01:30:00
+2027-01-02,Atlanta Hawks,"Gueye, Mouhamed",Out,other,2027-01-02 01:30:00
+2027-01-02,Atlanta Hawks,"Johnson, Jalen",Out,other,2027-01-02 01:30:00
+2027-01-02,Atlanta Hawks,"Landale, Jock",Out,other,2027-01-02 01:30:00
+2027-01-02,Atlanta Hawks,"Newell, Asa",Out,other,2027-01-02 01:30:00
+2027-01-02,Atlanta Hawks,"Veesaar, Henri",Out,other,2027-01-02 01:30:00
+2027-01-02,Atlanta Hawks,"Wiggins, Aaron",Out,other,2027-01-02 01:30:00
+2027-01-02,Atlanta Hawks,"Wilson, Jalen",Questionable,g_league,2027-01-02 01:30:00
+2027-01-02,Boston Celtics,(not submitted),,,2027-01-02 01:30:00
+2027-01-02,Brooklyn Nets,(submitted),,,2027-01-02 01:30:00
+2027-01-02,Brooklyn Nets,"Johnson, Chaney",Out,g_league,2027-01-02 01:30:00
+2027-01-02,Brooklyn Nets,"Powell, Drake",Out,g_league,2027-01-02 01:30:00
+2027-01-02,Brooklyn Nets,"Saraf, Ben",Out,g_league,2027-01-02 01:30:00
+2027-01-02,Brooklyn Nets,"Traore, Nolan",Out,other,2027-01-02 01:30:00
+2027-01-02,Charlotte Hornets,(submitted),,,2027-01-02 01:30:00
+2027-01-02,Charlotte Hornets,"Ajayi, Michael",Out,g_league,2027-01-02 01:30:00
+2027-01-02,Charlotte Hornets,"Hall, PJ",Out,g_league,2027-01-02 01:30:00
+2027-01-02,Charlotte Hornets,"Knueppel, Kon",Out,other,2027-01-02 01:30:00
+2027-01-02,Charlotte Hornets,"White, Coby",Out,other,2027-01-02 01:30:00
+2027-01-02,Chicago Bulls,(submitted),,,2027-01-02 01:30:00
+2027-01-02,Chicago Bulls,"Awaka, Tobe",Out,g_league,2027-01-02 01:30:00
+2027-01-02,Chicago Bulls,"Giddey, Josh",Questionable,other,2027-01-02 01:30:00
+2027-01-02,Chicago Bulls,"Sellers, Jaylin",Out,g_league,2027-01-02 01:30:00
+2027-01-02,Chicago Bulls,"Smith, Jalen",Out,other,2027-01-02 01:30:00
+2027-01-02,Chicago Bulls,"Swain, Dailyn",Out,g_league,2027-01-02 01:30:00
+2027-01-02,Cleveland Cavaliers,(submitted),,,2027-01-02 01:30:00
+2027-01-02,Cleveland Cavaliers,"Allen, Jarrett",Questionable,other,2027-01-02 01:30:00
+2027-01-02,Cleveland Cavaliers,"Austin, Zack",Out,g_league,2027-01-02 01:30:00
+2027-01-02,Cleveland Cavaliers,"Omier, Norchad",Out,g_league,2027-01-02 01:30:00
+2027-01-02,Cleveland Cavaliers,"Tomlin, Nae'Qwan",Out,other,2027-01-02 01:30:00
+2027-01-02,Cleveland Cavaliers,"Tyson, Jaylon",Questionable,other,2027-01-02 01:30:00
+2027-01-02,Cleveland Cavaliers,"Udeh Jr., Ernest",Out,g_league,2027-01-02 01:30:00
+2027-01-02,Dallas Mavericks,(not submitted),,,2027-01-02 01:30:00
+2027-01-02,Denver Nuggets,(submitted),,,2027-01-02 01:30:00
+2027-01-02,Denver Nuggets,"Dunn, Kris",Out,other,2027-01-02 01:30:00
+2027-01-02,Denver Nuggets,"Hachimura, Rui",Out,other,2027-01-02 01:30:00
+2027-01-02,Denver Nuggets,"Jones Jr., Derrick",Out,other,2027-01-02 01:30:00
+2027-01-02,Denver Nuggets,"Jones, Spencer",Out,other,2027-01-02 01:30:00
+2027-01-02,Golden State Warriors,(submitted),,,2027-01-02 01:30:00
+2027-01-02,Golden State Warriors,"Butler III, Jimmy",Out,other,2027-01-02 01:30:00
+2027-01-02,Golden State Warriors,"Curry, Stephen",Probable,other,2027-01-02 01:30:00
+2027-01-02,Golden State Warriors,"Melton, De'Anthony",Out,other,2027-01-02 01:30:00
+2027-01-02,Golden State Warriors,"Payton II, Gary",Out,other,2027-01-02 01:30:00
+2027-01-02,Golden State Warriors,"Podziemski, Brandin",Out,other,2027-01-02 01:30:00
+2027-01-02,Indiana Pacers,(submitted),,,2027-01-02 01:30:00
+2027-01-02,Indiana Pacers,"Haliburton, Tyrese",Out,other,2027-01-02 01:30:00
+2027-01-02,Indiana Pacers,"Jackson, Quenton",Out,other,2027-01-02 01:30:00
+2027-01-02,Indiana Pacers,"Sheppard, Ben",Out,other,2027-01-02 01:30:00
+2027-01-02,Los Angeles Lakers,(submitted),,,2027-01-02 01:30:00
+2027-01-02,Los Angeles Lakers,"Grimes, Quentin",Available,other,2027-01-02 01:30:00
+2027-01-02,Los Angeles Lakers,"Kessler, Walker",Questionable,other,2027-01-02 01:30:00
+2027-01-02,Los Angeles Lakers,"Thiero, Adou",Available,other,2027-01-02 01:30:00
+2027-01-02,Miami Heat,(submitted),,,2027-01-02 01:30:00
+2027-01-02,Miami Heat,"Donaldson, Tre",Out,g_league,2027-01-02 01:30:00
+2027-01-02,Miami Heat,"Goldin, Vladislav",Out,g_league,2027-01-02 01:30:00
+2027-01-02,Miami Heat,"Hardaway Jr., Tim",Questionable,other,2027-01-02 01:30:00
+2027-01-02,Miami Heat,"Larsson, Pelle",Probable,other,2027-01-02 01:30:00
+2027-01-02,Minnesota Timberwolves,(submitted),,,2027-01-02 01:30:00
+2027-01-02,Minnesota Timberwolves,"Beringer, Joan",Out,other,2027-01-02 01:30:00
+2027-01-02,Minnesota Timberwolves,"Clark, Jaylen",Out,other,2027-01-02 01:30:00
+2027-01-02,Minnesota Timberwolves,"Edwards, Anthony",Out,other,2027-01-02 01:30:00
+2027-01-02,Minnesota Timberwolves,"Hyland, Bones",Out,other,2027-01-02 01:30:00
+2027-01-02,Minnesota Timberwolves,"Kuminga, Jonathan",Out,other,2027-01-02 01:30:00
+2027-01-02,Minnesota Timberwolves,"Shannon Jr, Terrence",Questionable,other,2027-01-02 01:30:00
+2027-01-02,New Orleans Pelicans,(submitted),,,2027-01-02 01:30:00
+2027-01-02,New Orleans Pelicans,"Bey, Saddiq",Probable,other,2027-01-02 01:30:00
+2027-01-02,New Orleans Pelicans,"Dia, Malik",Out,g_league,2027-01-02 01:30:00
+2027-01-02,New Orleans Pelicans,"Johnson, AJ",Out,g_league,2027-01-02 01:30:00
+2027-01-02,New Orleans Pelicans,"Jones, Herbert",Questionable,other,2027-01-02 01:30:00
+2027-01-02,New Orleans Pelicans,"Pierre Jr., Jaron",Questionable,g_league,2027-01-02 01:30:00
+2027-01-02,New Orleans Pelicans,"Porter Jr., Michael",Questionable,other,2027-01-02 01:30:00
+2027-01-02,New Orleans Pelicans,"Reese, Julian",Out,g_league,2027-01-02 01:30:00
+2027-01-02,New Orleans Pelicans,"Williamson, Zion",Probable,other,2027-01-02 01:30:00
+2027-01-02,New York Knicks,(submitted),,,2027-01-02 01:30:00
+2027-01-02,New York Knicks,"Anunoby, OG",Questionable,other,2027-01-02 01:30:00
+2027-01-02,New York Knicks,"Clarkson, Jordan",Out,other,2027-01-02 01:30:00
+2027-01-02,New York Knicks,"Diawara, Mohamed",Out,other,2027-01-02 01:30:00
+2027-01-02,New York Knicks,"McBride, Miles",Out,other,2027-01-02 01:30:00
+2027-01-02,New York Knicks,"Shamet, Landry",Doubtful,other,2027-01-02 01:30:00
+2027-01-02,Oklahoma City Thunder,(submitted),,,2027-01-02 01:30:00
+2027-01-02,Oklahoma City Thunder,"Holmgren, Chet",Out,other,2027-01-02 01:30:00
+2027-01-02,Oklahoma City Thunder,"Mitchell, Ajay",Out,other,2027-01-02 01:30:00
+2027-01-02,Oklahoma City Thunder,"Sorber, Thomas",Out,other,2027-01-02 01:30:00
+2027-01-02,Oklahoma City Thunder,"Wallace, Cason",Out,other,2027-01-02 01:30:00
+2027-01-02,Oklahoma City Thunder,"Williams, Jalen",Out,other,2027-01-02 01:30:00
+2027-01-02,Phoenix Suns,(submitted),,,2027-01-02 01:30:00
+2027-01-02,Phoenix Suns,"Brooks, Dillon",Out,other,2027-01-02 01:30:00
+2027-01-02,Phoenix Suns,"Peat, Koa",Out,other,2027-01-02 01:30:00
+2027-01-02,Phoenix Suns,"Williams, Mark",Out,other,2027-01-02 01:30:00
+2027-01-02,Portland Trail Blazers,(submitted),,,2027-01-02 01:30:00
+2027-01-02,Portland Trail Blazers,"Carlson, Branden",Questionable,g_league,2027-01-02 01:30:00
+2027-01-02,Portland Trail Blazers,"Kent, Jayson",Questionable,g_league,2027-01-02 01:30:00
+2027-01-02,Portland Trail Blazers,"Krejci, Vit",Out,other,2027-01-02 01:30:00
+2027-01-02,Portland Trail Blazers,"Morant, Ja",Questionable,other,2027-01-02 01:30:00
+2027-01-02,Portland Trail Blazers,"Sharpe, Shaedon",Out,other,2027-01-02 01:30:00
+2027-01-02,Portland Trail Blazers,"Tonje, John",Questionable,g_league,2027-01-02 01:30:00
+2027-01-02,Portland Trail Blazers,"Yang, Hansen",Questionable,g_league,2027-01-02 01:30:00
+2027-01-02,Portland Trail Blazers,"Youngblood, Chris",Out,g_league,2027-01-02 01:30:00
+2027-01-02,Sacramento Kings,(submitted),,,2027-01-02 01:30:00
+2027-01-02,Sacramento Kings,"Black, Leaky",Out,other,2027-01-02 01:30:00
+2027-01-02,Sacramento Kings,"Hunter, De'Andre",Questionable,other,2027-01-02 01:30:00
+2027-01-02,Sacramento Kings,"Simmons, Ben",Out,other,2027-01-02 01:30:00
+2027-01-02,Sacramento Kings,"Vincent, Gabe",Out,other,2027-01-02 01:30:00
+2027-01-02,Utah Jazz,(not submitted),,,2027-01-02 01:30:00
+2027-01-03,Charlotte Hornets,(not submitted),,,2027-01-02 01:30:00
+2027-01-03,Cleveland Cavaliers,(not submitted),,,2027-01-02 01:30:00
+2027-01-03,Denver Nuggets,(not submitted),,,2027-01-02 01:30:00
+2027-01-03,Detroit Pistons,(not submitted),,,2027-01-02 01:30:00
+2027-01-03,Houston Rockets,(not submitted),,,2027-01-02 01:30:00
+2027-01-03,LA Clippers,(not submitted),,,2027-01-02 01:30:00
+2027-01-03,Los Angeles Lakers,(not submitted),,,2027-01-02 01:30:00
+2027-01-03,Memphis Grizzlies,(not submitted),,,2027-01-02 01:30:00
+2027-01-03,Milwaukee Bucks,(not submitted),,,2027-01-02 01:30:00
+2027-01-03,Minnesota Timberwolves,(not submitted),,,2027-01-02 01:30:00
+2027-01-03,Oklahoma City Thunder,(not submitted),,,2027-01-02 01:30:00
+2027-01-03,Orlando Magic,(not submitted),,,2027-01-02 01:30:00
+2027-01-03,Sacramento Kings,(not submitted),,,2027-01-02 01:30:00
+2027-01-03,San Antonio Spurs,(not submitted),,,2027-01-02 01:30:00
+2027-01-03,Toronto Raptors,(not submitted),,,2027-01-02 01:30:00
+2027-01-03,Washington Wizards,(not submitted),,,2027-01-02 01:30:00
